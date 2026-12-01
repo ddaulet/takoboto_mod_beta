@@ -1,0 +1,71 @@
+<UserControl x:Class="TakobotoNeo.ListsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:TakobotoNeo">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+
+    <!-- header -->
+    <Grid Margin="28,18,24,10">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="Auto"/>
+      </Grid.ColumnDefinitions>
+      <StackPanel Orientation="Horizontal">
+        <Button x:Name="BackBtn" Style="{StaticResource IconButton}" Content="&#xE72B;" ToolTip="Back to my lists" Click="Back_Click" Visibility="Collapsed" Margin="0,0,8,0"/>
+        <TextBlock x:Name="TitleText" FontSize="26" FontWeight="SemiBold" Foreground="{DynamicResource Accent}" VerticalAlignment="Center"/>
+        <TextBox x:Name="RenameBox" FontSize="22" Width="320" Height="42" Visibility="Collapsed" KeyDown="Rename_KeyDown" LostFocus="Rename_LostFocus"/>
+        <Button x:Name="RenameBtn" Style="{StaticResource IconButton}" Content="&#xE70F;" ToolTip="Rename" Click="Rename_Click" Visibility="Collapsed" Margin="8,0,0,0"/>
+      </StackPanel>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+        <Button x:Name="ClearBtn" Style="{StaticResource PillButton}" Content="Clear" Click="Clear_Click" Margin="0,0,8,0"/>
+        <Button x:Name="DeleteBtn" Style="{StaticResource PillButton}" Content="Delete list" Click="Delete_Click" Visibility="Collapsed"/>
+      </StackPanel>
+    </Grid>
+
+    <!-- overview of the lists: those of the search (words and constructions) and those of the reference (articles) -->
+    <ScrollViewer x:Name="Overview" Grid.Row="1" VerticalScrollBarVisibility="Auto">
+      <Grid Margin="28,0,28,28">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*" MaxWidth="720"/></Grid.ColumnDefinitions>
+      <StackPanel>
+        <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Margin="0,0,0,14">
+          <StackPanel Orientation="Horizontal">
+            <RadioButton x:Name="ScopeSearch" Style="{StaticResource TabButton}" Content="Search" GroupName="listscope" IsChecked="True" Checked="Scope_Checked"/>
+            <RadioButton x:Name="ScopeReference" Style="{StaticResource TabButton}" Content="Reference" GroupName="listscope" Checked="Scope_Checked"/>
+          </StackPanel>
+        </Border>
+        <StackPanel x:Name="ListRows"/>
+        <Grid Margin="0,4,0,0">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <TextBox x:Name="NewListName" AutomationProperties.Name="New list name" Height="44" FontSize="16" KeyDown="NewList_KeyDown"/>
+          <TextBlock x:Name="NewListHint" Text="New list name…" Foreground="{DynamicResource FgFaint}" FontSize="16" VerticalAlignment="Center" Margin="17,0,0,0" IsHitTestVisible="False"/>
+          <Button Grid.Column="1" Style="{StaticResource AccentButton}" Content="Create list" Margin="10,0,0,0" Padding="18,0" Height="44" Click="NewList_Click"/>
+        </Grid>
+      </StackPanel>
+      </Grid>
+    </ScrollViewer>
+
+    <!-- the entries of one list (or of the history) and the card of the chosen one -->
+    <Grid x:Name="Entries" Grid.Row="1" Visibility="Collapsed">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="420" MinWidth="320"/>
+        <ColumnDefinition Width="Auto"/>
+        <ColumnDefinition Width="*" MinWidth="360"/>
+      </Grid.ColumnDefinitions>
+      <Grid x:Name="LeftPane">
+        <ListBox x:Name="List" Style="{StaticResource PlainList}" ItemTemplate="{StaticResource WordItemTemplate}" SelectionChanged="List_SelectionChanged" PreviewMouseLeftButtonUp="List_MouseUp"/>
+        <TextBlock x:Name="EmptyText" Text="Nothing in this list yet" Visibility="Collapsed" FontSize="16" Foreground="{DynamicResource FgMuted}" Margin="28,12,24,0" VerticalAlignment="Top"/>
+      </Grid>
+      <GridSplitter x:Name="SplitBar" Grid.Column="1" Width="6" HorizontalAlignment="Center" VerticalAlignment="Stretch" Background="Transparent" ResizeBehavior="PreviousAndNext" Cursor="SizeWE"/>
+      <Border x:Name="RightPane" Grid.Column="2" BorderBrush="{DynamicResource Line}" BorderThickness="1,0,0,0">
+        <!-- the card of a word; the cards of a construction and of an article are added by the code when they are needed -->
+        <Grid x:Name="Cards">
+          <local:WordView x:Name="Detail"/>
+        </Grid>
+      </Border>
+    </Grid>
+  </Grid>
+</UserControl>

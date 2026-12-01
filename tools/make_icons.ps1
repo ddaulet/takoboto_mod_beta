@@ -1,4 +1,4 @@
-# Icon pipeline for Takoboto Plus.
+# Icon pipeline for Takoboto Neo.
 #   1. removes the baked-in white rectangle from the splash image (flood fill from the outside + "colour to alpha"
 #      on the anti-aliased edge, so there is no white fringe; the white of the eye is enclosed and stays)
 #   2. cuts the creature out and writes crisp square logos for every display scale (no plate, no background)
@@ -132,7 +132,7 @@ public static class Cleaner
 $pf = [System.Drawing.Imaging.PixelFormat]::Format32bppPArgb   # premultiplied alpha: no light fringe when resampling
 
 # ---- 1. clean the splash source -------------------------------------------------------------------------------------
-$clean = Join-Path ([System.IO.Path]::GetTempPath()) "takoboto_clean_620x300.png"
+$clean = Join-Path ([System.IO.Path]::GetTempPath()) "takoboto-neo_clean_620x300.png"
 if ($SkipClean) { Copy-Item $Source $clean -Force; $info = [Cleaner]::Bbox($clean) } else { $info = [Cleaner]::Clean($Source, $clean) }
 Write-Host "splash cleaned: $info"
 $box = ($info -split "bbox=")[1] -split "," | ForEach-Object { [int]$_ }
@@ -142,7 +142,7 @@ Write-Host "creature bounding box: $bw x $bh px"
 
 # the splash screen itself: same 620x300 canvas, creature only
 Copy-Item $clean (Join-Path $OutDir "SplashScreen.scale-100.png") -Force
-Copy-Item $clean (Join-Path $OutDir "takoboto_620x300.png") -Force
+Copy-Item $clean (Join-Path $OutDir "takoboto-neo_620x300.png") -Force
 
 # ---- 2. square master of the creature ---------------------------------------------------------------------------------
 $orig = [System.Drawing.Bitmap]::FromFile($clean)
@@ -188,9 +188,9 @@ function Resize-Square($img, [int]$boxPx, [double]$fill) {
 
 # (file base name, size in px at 100 %, how much of the box the creature fills)
 $sets = @(
-    @{ name = "takoboto_30x30";   size = 30;  fill = 0.94 },   # taskbar / Start list / Alt-Tab
-    @{ name = "takoboto_50x50";   size = 50;  fill = 0.90 },   # store logo shown in Settings > Apps
-    @{ name = "takoboto_150x150"; size = 150; fill = 0.82 }    # Start tile
+    @{ name = "takoboto-neo_30x30";   size = 30;  fill = 0.94 },   # taskbar / Start list / Alt-Tab
+    @{ name = "takoboto-neo_50x50";   size = 50;  fill = 0.90 },   # store logo shown in Settings > Apps
+    @{ name = "takoboto-neo_150x150"; size = 150; fill = 0.82 }    # Start tile
 )
 $scales = 100, 125, 150, 200, 400
 foreach ($s in $sets) {
@@ -203,5 +203,5 @@ foreach ($s in $sets) {
     Write-Host ("  {0}: scales {1}" -f $s.name, ($scales -join ","))
 }
 $bmp = Resize-Square $master 70 0.90
-$bmp.Save((Join-Path $OutDir "takoboto_70x70.png"), [System.Drawing.Imaging.ImageFormat]::Png); $bmp.Dispose()
+$bmp.Save((Join-Path $OutDir "takoboto-neo_70x70.png"), [System.Drawing.Imaging.ImageFormat]::Png); $bmp.Dispose()
 $master.Dispose()

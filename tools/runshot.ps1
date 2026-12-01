@@ -1,4 +1,4 @@
-# Starts the portable app with the given arguments, waits, captures ONLY its window, then closes it.
+# Starts the app with the given arguments, waits, captures ONLY its window, then closes it.
 #   powershell -File runshot.ps1 -Out shot.png -Wait 4 -AppArgs "--theme dark --search taberu"
 param(
     [Parameter(Mandatory)] [string]$Out,
@@ -8,7 +8,7 @@ param(
     [int]$Height = 0,
     [string]$AppArgs = ""
 )
-if (-not $Exe) { $Exe = Join-Path (Split-Path -Parent $PSScriptRoot) "Takoboto-Portable\Takoboto.exe" }
+if (-not $Exe) { $Exe = Join-Path (Split-Path -Parent $PSScriptRoot) "Takoboto Neo\Takoboto Neo.exe" }
 $argList = @($AppArgs -split "\s+" | Where-Object { $_ })
 $p = Start-Process -FilePath $Exe -ArgumentList $argList -PassThru
 try {

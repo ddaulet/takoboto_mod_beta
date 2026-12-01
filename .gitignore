@@ -1,14 +1,14 @@
 # Only our OWN work goes to GitHub. Everything at the top level is ignored unless it is allowed below.
 /*
-# (work\ = the material for making the program, Takoboto-Portable\ = the finished program: both stay out of git because of the /* rule)
+# (work\ = the material for making the program, Takoboto Neo\ = the finished program: both stay out of git because of the /* rule)
 !/.gitignore
 !/README.md
-!/portable-src/
+!/src/
 !/tools/
 
-# --- tools: only the scripts that belong to the portable program ---
+# --- tools: only the scripts that belong to the program ---
 /tools/*
-!/tools/build-portable.ps1
+!/tools/build.ps1
 !/tools/make_icons.ps1
 !/tools/make_ico.ps1
 !/tools/recolor.ps1
@@ -17,10 +17,10 @@
 !/tools/drive.ps1
 !/tools/assets/
 
-# --- portable-src: no build output (the engine in lib\, the flags/logos in Assets\ and the icon ARE included) ---
-/portable-src/bin/
-/portable-src/obj/
+# --- src: no build output (the engine in lib\, the flags/logos in Assets\ and the icon ARE included) ---
+/src/bin/
+/src/obj/
 
-# takoboto.dat (the dictionary, 107 MB) is above GitHub's 100 MB file limit: it is a Release download (tools\get-data.ps1).
+# *.dat: large raw data files (above GitHub's 100 MB file limit) stay out of git.
 # Keep it out of git (the top-level /* rule already does; this is a second safety net).
 *.dat

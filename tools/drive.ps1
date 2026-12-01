@@ -1,4 +1,4 @@
-# Drives the portable app through Windows UI Automation (the same interface screen readers use) to test real clicks.
+# Drives the app through Windows UI Automation (the same interface screen readers use) to test real clicks.
 #   powershell -File drive.ps1 -Steps "click:Favorites;shot:fav.png;click:Settings;..." [-AppArgs "--theme light"]
 # Step kinds:  click:<Name>   type:<Name>=<text>   wait:<ms>   shot:<file>   popup:<file> (smallest window)   select:<n>  (n-th list row)
 #              cardscroll:<percent> (scroll the word card)   scrollinfo (position of every scrollable area)   sel (print the selected text of every text block)   scrollend (scroll the first list to its end)   drag:x1,y1,x2,y2 (mouse drag, window coordinates)
@@ -8,7 +8,7 @@ param(
     [string]$ShotDir = "",
     [string]$Exe = ""
 )
-if (-not $Exe) { $Exe = Join-Path (Split-Path -Parent $PSScriptRoot) "Takoboto-Portable\Takoboto.exe" }
+if (-not $Exe) { $Exe = Join-Path (Split-Path -Parent $PSScriptRoot) "Takoboto Neo\Takoboto Neo.exe" }
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 $argList = @($AppArgs -split "\s+" | Where-Object { $_ })
 $p = Start-Process -FilePath $Exe -ArgumentList $argList -PassThru
